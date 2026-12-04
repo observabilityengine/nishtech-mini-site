@@ -7,8 +7,8 @@
   --panel-edge: #232c38;
   --text: #e8edf3;
   --muted: #9aa7b5;
-  --accent: #4cc2ff;
-  --accent-dim: #1d3a4d;
+  --accent: #D98E4A;
+  --accent-dim: #5E3208;
   --fail: #ff6257;
   --pass: #3ddc84;
   --warn: #ffc857;
@@ -88,14 +88,16 @@ body {
 .main-nav a:hover { color: var(--text); }
 
 .main-nav a.nav-cta {
-  color: var(--bg);
-  background: var(--accent);
+  color: #0B0F19;
+  background: linear-gradient(180deg, #8A4A12 0%, #F2BC77 48%, #C97A35 72%, #7A3E0E 100%);
+  border: 1px solid #5E3208;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 2px 0 #4A2604, inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
   padding: 9px 14px;
   border-radius: 3px;
   font-weight: 700;
 }
 
-.main-nav a.nav-cta:hover { color: var(--bg); background: #6fd0ff; }
+.main-nav a.nav-cta:hover { color: #0B0F19; background: linear-gradient(180deg, #9E5120 0%, #FFD09A 48%, #D98E4A 72%, #8A4A12 100%); }
 
 /* Hero */
 
@@ -148,8 +150,8 @@ body {
   border: 1px solid transparent;
 }
 
-.btn-primary { background: var(--accent); color: var(--bg); font-weight: 700; }
-.btn-primary:hover { background: #6fd0ff; }
+.btn-primary { background: linear-gradient(180deg, #8A4A12 0%, #F2BC77 48%, #C97A35 72%, #7A3E0E 100%); color: #0B0F19; font-weight: 700; border-color: #5E3208; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 2px 0 #4A2604, inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.35); }
+.btn-primary:hover { background: linear-gradient(180deg, #9E5120 0%, #FFD09A 48%, #D98E4A 72%, #8A4A12 100%); }
 
 .btn-ghost { border-color: var(--panel-edge); color: var(--text); background: rgba(17, 22, 29, 0.6); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
