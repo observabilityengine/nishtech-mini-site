@@ -241,6 +241,32 @@
 
 </main>
 
+
+<style>
+.ml-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ml-input{flex:1 1 260px;background:var(--panel);border:1px solid var(--panel-edge);border-radius:10px;color:var(--text);padding:12px 14px;font:inherit}
+.ml-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ml-status{margin-top:12px;color:var(--muted);min-height:1.2em}
+.ml-ok{color:var(--pass)}
+.ml-err{color:var(--fail)}
+.ml-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+
+  <!-- MAILING LIST -->
+  <section class="section" id="mailing-list">
+    <div class="wrap">
+      <p class="section-index">MAILING LIST</p>
+      <h2>Join our mailing list</h2>
+      <p class="section-lede">Product news and evaluation openings from Nishtech, a few times a year. No spam, and you can unsubscribe at any time.</p>
+      <form id="ml-form" class="ml-form" novalidate>
+        <label class="ml-sr" for="ml-email">Email address</label>
+        <input id="ml-email" class="ml-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button id="ml-btn" class="btn btn-primary" type="submit">Join the list</button>
+      </form>
+      <p id="ml-status" class="ml-status" role="status"></p>
+    </div>
+  </section>
+
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="brand"><img class="brand-logo" src="assets/nishtech-logo.png" alt="Nishtech logo — copper feather" width="21" height="40">NISHTECH</p>
@@ -250,5 +276,53 @@
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+(function () {
+  var form = document.getElementById("ml-form");
+  if (!form) return;
+  var status = document.getElementById("ml-status");
+  var btn = document.getElementById("ml-btn");
+  var ENDPOINT = "https://nishtech.ca/_serverFn/84d93890dd9c1e59a64f5ae8101da2c7f60e63742e9ff41c41f350a81144ccda";
+  function s(v) { return { t: 1, s: v }; }
+  function obj(id, pairs) {
+    return { t: 10, i: id, o: 0, p: { k: pairs.map(function (p) { return s(p[0]); }), v: pairs.map(function (p) { return p[1]; }) } };
+  }
+  function fail(msg) {
+    status.textContent = msg;
+    status.className = "ml-status ml-err";
+    status.style.color = "#FF6257";
+    btn.disabled = false;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("ml-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
+      fail("Enter a valid email address.");
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = "Joining\u2026";
+    status.className = "ml-status";
+    status.style.color = "";
+    var payload = { t: obj(0, [["data", obj(1, [["email", s(email)], ["interest", s("early_access")], ["marketingConsent", { t: 2, s: 2 }], ["building", s("Mailing list signup from " + location.hostname)]])]]), f: 127, m: [] };
+    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json", "x-tsr-serverFn": "true", "accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var err = j && j.t && j.t.p && j.t.p.v && j.t.p.v[1];
+        if (err && err.t === 2 && err.s === 1) {
+          status.textContent = "You're on the mailing list. We'll email you when there's news worth having.";
+          status.className = "ml-status ml-ok";
+          status.style.color = "#3DDC84";
+          form.reset();
+          btn.disabled = false;
+        } else {
+          fail("We couldn't sign you up. Try again in a moment.");
+        }
+      })
+      .catch(function () { fail("We couldn't sign you up. Check your connection and try again."); });
+  });
+})();
+</script>
 </body>
 </html>
