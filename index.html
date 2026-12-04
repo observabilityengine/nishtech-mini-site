@@ -283,11 +283,7 @@
   if (!form) return;
   var status = document.getElementById("ml-status");
   var btn = document.getElementById("ml-btn");
-  var ENDPOINT = "https://nishtech.ca/_serverFn/84d93890dd9c1e59a64f5ae8101da2c7f60e63742e9ff41c41f350a81144ccda";
-  function s(v) { return { t: 1, s: v }; }
-  function obj(id, pairs) {
-    return { t: 10, i: id, o: 0, p: { k: pairs.map(function (p) { return s(p[0]); }), v: pairs.map(function (p) { return p[1]; }) } };
-  }
+  var ENDPOINT = "https://nishtech.ca/api/mailing-list";
   function fail(msg) {
     status.textContent = msg;
     status.className = "ml-status ml-err";
@@ -305,12 +301,11 @@
     status.textContent = "Joining\u2026";
     status.className = "ml-status";
     status.style.color = "";
-    var payload = { t: obj(0, [["data", obj(1, [["email", s(email)], ["interest", s("early_access")], ["marketingConsent", { t: 2, s: 2 }], ["building", s("Mailing list signup from " + location.hostname)]])]]), f: 127, m: [] };
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json", "x-tsr-serverFn": "true", "accept": "application/json" }, body: JSON.stringify(payload) })
+    var payload = { email: email, building: "Mailing list signup from " + location.hostname };
+    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json", "accept": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        var err = j && j.t && j.t.p && j.t.p.v && j.t.p.v[1];
-        if (err && err.t === 2 && err.s === 1) {
+        if (j && j.ok === true) {
           status.textContent = "You're on the mailing list. We'll email you when there's news worth having.";
           status.className = "ml-status ml-ok";
           status.style.color = "#3DDC84";
