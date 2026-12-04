@@ -63,7 +63,7 @@ matches the plan you bought.
   small program of your own: over your network. That system has to
   speak two simple web calls, described in section 5. A working
   example of such a system, `scripts/receiver.py`, is included in the
-  program files so your technical person can see exactly what is
+  program files so your technical person can see what is
   expected.
 
 ---
@@ -158,7 +158,7 @@ section 7: it runs in demo mode, which needs no licence, and its
 startup banner says DEMO MODE in plain words. The example config,
 `vilmini.example.json`, is a template for a working install: demo mode is
 off in it and a licence file is named, so a copy of it can never
-quietly run as an unlicensed demo. A working install must not run
+run as an unlicensed demo. A working install must not run
 in demo mode.
 
 Your licence also names your plan: Starter, Standard, or Pro: and
@@ -323,7 +323,7 @@ pastes a long key to approve anything.
 The first approver you add is the **main approver**: held actions
 are their queue: they are the person expected to answer. If the
 main approver is away, any other registered approver can decide
-instead, exactly the same way. The record names whoever actually
+instead, the same way. The record names whoever actually
 decided. To make someone else the main approver later, use
 `POST /v1/approvers/main` with their name, authorised by the setup
 key or by a registered approver's PIN.
@@ -418,7 +418,7 @@ record: a single file (`vilmini-data/vilmini.db`) where each entry
 is linked to the one before it by a SHA-256 hash chain. The file
 itself refuses edits and deletes, and if the record is changed in any
 other way, the chain check below shows it. That is the
-point of the chain: changes cannot be made quietly. They show.
+point of the chain: a change cannot be hidden. It shows.
 
 (Nish Compact keeps this one chained record. There is no record style to
 choose in Nish Compact.)
