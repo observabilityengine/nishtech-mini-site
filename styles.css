@@ -404,3 +404,7 @@ body {
 /* Footer product links: site colours, never default blue (Ashley, 2026-12-06). */
 .site-footer nav a { color: var(--muted); text-decoration: none; }
 .site-footer nav a:hover { color: var(--text); }
+
+/* Footer rows line up in a neat stack, like the other pages (Ashley, 2026-12-06). */
+.site-footer .footer-inner { justify-content: flex-start; gap: 18px; }
+.site-footer nav { justify-content: flex-start; }
