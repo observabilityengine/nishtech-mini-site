@@ -400,3 +400,7 @@ body {
 .price-per { color: var(--muted); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 16px; }
 .buy-row { margin-top: 20px; }
 .wide-card { margin-top: 20px; }
+
+/* Footer product links: site colours, never default blue (Ashley, 2026-12-06). */
+.site-footer nav a { color: var(--muted); text-decoration: none; }
+.site-footer nav a:hover { color: var(--text); }
