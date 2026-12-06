@@ -104,6 +104,14 @@ terminal in the folder that holds the program files.
 ./start.sh vil-mini.json
 ```
 
+If the computer answers "Permission denied," the zip was opened in a
+way that dropped the file's run permission. Start it this way instead;
+it does the same job:
+
+```sh
+sh start.sh vil-mini.json
+```
+
 The first run sets up a private Python environment, installs Nish
 Mini, and starts it. Later runs just start it. (`vil-mini.json` is
 your config file: you will make it in sections 4 and 5. If you run
